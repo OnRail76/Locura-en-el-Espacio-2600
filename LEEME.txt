@@ -1,0 +1,71 @@
+LOCURA EN EL ESPACIO  v1.0  -  Atari 2600, NTSC, 16 KB (F6), 1 jugador, joystick
+Tony C. Ware, 2026. Cuarta de la saga, despues de la Ciudad, la Montana y el Mar.
+
+  juego/           LOCURA_EN_EL_ESPACIO_v1.0.bin  (abrir con Stella)
+  documentos/      Instrucciones, atlas ilustrado, memoria del proyecto, guia del banco y el GDD original
+  caratula/        La caratula de Tony
+  capturas/        Pantallas del juego
+  fuentes/         Ensamblador, generadores y pruebas
+  banco_2600.zip   El banco de trabajo, con LEGION y las cuatro Locuras
+
+La 1.0 es la misma ROM que la 0.97, byte a byte.
+
+MANDOS
+  FIRE empieza. En el titulo, SELECT cambia entre Normal y Colapso (empieza con la dificultad de la ronda 4).
+  Jugando, SELECT es la pausa. RESET vuelve al titulo. COLOR / B-N, alto contraste.
+  Truco de siempre: abajo, abajo y FIRE en el titulo. Invencible, y SELECT elige la fase de salida.
+  No hay vidas: si pierdes una fase, se acaba la partida. Cada fase empieza con todo entero.
+
+COMO JUGAR
+  FASE 1  La torreta   Cuatro pasillos en cruz. La palanca apunta (sin diagonales) y FIRE dispara.
+                       Las minas y los gatos droides entran por los mismos sitios: mira antes de tirar.
+                       Un droide que llega vale 250 y arregla un punto de casco. Si lo revientas, -100.
+                       Un droide delante de una mina la tapa: hay que esperar. 3 minas y fin.
+                       El octavo es Michi: viene solo, sin prisa, y el laser no le hace nada.
+  FASE 2  El nucleo    Palanca para andar y mirar, FIRE dispara. 12 bajas.
+                       Izquierda del panel, tu traje; derecha, el nucleo. Si uno llega a cero, fin.
+                       El TANQUE: gris y lento. De frente aguanta tres tiros (250); por detras o de lado cae de uno (500).
+                       Si te arrolla, quita traje y sigue. Nunca hay dos.
+                       Salen de trampillas: se ve un anillo violeta y pita casi un segundo antes de abrirse.
+                       Cuatro en la ronda 1 y seis despues. Nunca la misma dos veces seguidas ni encima de ti.
+                       Algunos dan un rodeo. Michi duerme sobre el nucleo: si abre los ojos, hay alguien cerca.
+                       Quieto cinco segundos en el mismo rincon: entran dos a la vez, por trampillas opuestas.
+  FASE 3  El reactor   Arriba / abajo mueve el ascensor, FIRE dispara a la izquierda. 20 bajas.
+                       Bajan con propulsor y disparan bolas verdes: el que va a tirar se enciende y pita. 3 toques y fin.
+                       Rojo, un tiro. Violeta, un tiro, pero cae en picado y adelanta a los demas. Escudo, lento y con mas
+                       balanceo: tres tiros. Gordo, cuatro, y dispara el doble.
+                       Michi va en el techo del ascensor. Si se agacha, te estan apuntando: muevete.
+                       El que llega abajo trepa por tu lado: cada uno te quita recorrido, y muerde si bajas demasiado.
+                       A la derecha del panel, las fugas que quedan. Sin iconos, la siguiente es el fin.
+                       Cada cinco bajas, Michi te pasa su arma: el siguiente FIRE sale en arco y arrasa (250, 500, 1.000).
+                       Las cinco ultimas son la oleada final: mas rapidos, y el gordo delante.
+  FASE 4  El Diablo    Michi pasea por la viga, maulla y te lanza una bomba en arco: ponte a su altura o la pierdes.
+                       FIRE la tira en parabola: cuanto mas alto, mas lejos. Cuenta la cabeza, los hombros y la onda expansiva;
+                       en plena cara quita dos.
+                       El Diablo se mueve de lado a lado. Se pone rojo y pita, y dispara a donde estas: muevete.
+                       6 golpes, y uno mas en cada ronda hasta 10. Tu aguantas 5.
+
+PUNTOS
+  Mina 100, rapida 150   Droide 250, darle -100   Michi 1.000   Invasor del laberinto 150
+  TANQUE 250 de frente, 500 por detras o de lado
+  Reactor: rojo 175, rapido 225, con escudo 250, gordo 500   Golpe al Diablo 300, vencerlo 1.500
+  Fase superada 500   Ronda completa 250 x ronda
+
+COMO SE DIBUJA
+  Una explosion crece a 8, 16 y 32 pixeles de ancho, con fogonazo del escenario.
+  Parpadean los objetos que coinciden en altura, porque todos usan el mismo sprite: en la fase 3, los trepadores
+  cuando hay tres enemigos en pantalla. Por eso son tres como mucho: un cuarto no cabe en la memoria.
+  Solo tiembla la pantalla con tu muerte, la del gordo y la del Diablo.
+  En la torreta nunca hay nada a izquierda y derecha a la vez.
+
+COMPILAR Y PROBAR (desde fuentes/)
+  DASM=/ruta/dasm ./build.sh
+  STELLA=/ruta/stella_libretro.so y luego:
+  tools/reglas.py               las reglas del juego, una a una
+  tools/estres.py 1 40000       262 lineas con mandos al azar, y la pila
+  tools/partida.py 12 2 5 4     partidas enteras: retraso del jugador en cuadros, error de punteria, partidas, ronda maxima
+  tools/fase.py 4 12 1 0 8 1    una fase suelta: fase, retraso, punteria, dificultad, veces, ronda
+  tools/plantado.py 1 0         fase 2 sin moverse del sitio: en cuantos rincones se ganaria (ronda, dificultad)
+  tools/seven.py 3 3000         comprueba que los disparos enemigos se ven: fase, cuadros
+  tools/tiempos.py rom sym      tiempo libre por cuadro (compilar antes con -DDEBUG=1)
+  tools/capturas.py carpeta     capturas de cada pantalla
